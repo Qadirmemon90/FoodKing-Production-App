@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodKing Pakistan First Modern Ui Food Order Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <!-- Header Section Start  -->
+    <header class="header">
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <div class="container">
+                <a class="navbar-brand" href="#"><img src="./assets/images/asset 0.png" width="136px" alt=""></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav m-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Menu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Offers</a>
+                        </li>
+
+                    </ul>
+                    <div class="option-section d-flex align-items-center justify-content-center gap-3">
+                        <form id="searchForm" action="/search-results" method="GET" class="search-container">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="search" name="query" id="searchInput" class="search-input" placeholder="Search"
+                                autocomplete="off">
+                        </form>
+                        <button class="btn-pill btn-cart">
+                            <i class="fa-solid fa-bag-shopping"></i> $0.00
+                        </button>
+
+                        <button class="btn-pill btn-login" >
+                            <a href="./Pages/Auth/auth.html" class="text-decoration-none text-light"><i class="fa-solid fa-right-to-bracket text-decoration-none text-light"></i> Log In</a>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- Header Section End  -->
+
+    <!-- Main Section Start  -->
+
+    <main class="container">
+        <!-- Hero Section Start  -->
+        <div class="hero-section">
+            <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+                <div class="carousel-inner shadow-sm">
+                    <div class="carousel-item active">
+                        <img src="./assets/images/hero-1.png" class="d-block w-100" alt="Pizza">
+                    </div>
+                    <div class="carousel-item active">
+                        <img src="./assets/images/hero-2.png" class="d-block w-100" alt="Pizza">
+                    </div>
+                    <div class="carousel-item active">
+                        <img src="./assets/images/hero-3.png" class="d-block w-100" alt="Pizza">
+                    </div>
+
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
+                    data-bs-slide="prev">
+                    <span class="fa-solid fa-angle-left" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
+                    data-bs-slide="next">
+                    <span class="fa-solid fa-angle-right" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- Hero Section End  -->
+
+        <!-- Menu Section Start  -->
+
+        <section class="container">
+            <div class="menu-title d-flex align-items-center justify-content-between">
+                <h3>Our Menu</h3>
+                <a href="#" class="btn-pill text-decoration-none text-light" style="background: #FF007A;">View All</a>
+            </div>
+            <div class="category-wrapper py-4">
+
+                <a href="#" class="category-card">
+                    <img src="./assets/images/menu/appetizers-thumb.png" alt="Appetizers">
+                    <p class="category-title">Appetizers</p>
+                </a>
+
+                <a href="#" class="category-card">
+                    <img src="./assets/images/menu/flame_grill_burgers-thumb.png" alt="Burgers">
+                    <p class="category-title">Flame Grill<br>Burgers</p>
+                </a>
+
+                <a href="#" class="category-card">
+                    <img src="./assets/images/menu/veggie_&_plant_based_burgers-thumb.png" alt="Veggie">
+                    <p class="category-title">Veggie & Plant<br>Based Burgers</p>
+                </a>
+
+                <a href="#" class="category-card">
+                    <img src="./assets/images/menu/sandwich_from_the_grill-thumb.png" alt="Sandwich">
+                    <p class="category-title">Sandwich from<br>the Grill</p>
+                </a>
+
+                <a href="#" class="category-card">
+                    <img src="./assets/images/menu/hot_chicken_entrees-thumb.png" alt="Chicken">
+                    <p class="category-title">Hot Chicken<br>Entrees</p>
+                </a>
+
+                <a href="#" class="category-card">
+                    <img src="./assets/images/menu/beef_entrees-thumb (1).png" alt="Beef">
+                    <p class="category-title">Beef Entrees</p>
+                </a>
+
+                <a href="#" class="category-card">
+                    <img src="./assets/images/menu/seafood_entrees-thumb.png" alt="Seafood">
+                    <p class="category-title">Seafood Entrees</p>
+                </a>
+
+                <a href="#" class="category-card">
+                    <img src="./assets/images/menu/house_special_salads-thumb.png" alt="Salad">
+                    <p class="category-title">House Special<br>Salads</p>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Menu Section End  -->
+    </main>
+
+    <!-- Main Section End  -->
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+    integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+    crossorigin="anonymous"></script>
+<script src="./app.js"></script>
+
+</html>

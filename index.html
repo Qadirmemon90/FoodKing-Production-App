@@ -11,13 +11,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
         integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 </head>
 
 <body>
 
     <!-- Header Section Start  -->
     <header class="header">
-        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <nav class="navbar navbar-expand-lg bg-white">
             <div class="container">
                 <a class="navbar-brand" href="#"><img src="./assets/images/asset 0.png" width="136px" alt=""></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -48,8 +49,9 @@
                             <i class="fa-solid fa-bag-shopping"></i> $0.00
                         </button>
 
-                        <button class="btn-pill btn-login" >
-                            <a href="./Pages/Auth/auth.html" class="text-decoration-none text-light"><i class="fa-solid fa-right-to-bracket text-decoration-none text-light"></i> Log In</a>
+                        <button class="btn-pill btn-login">
+                            <a href="./Pages/Auth/auth.html" class="text-decoration-none text-light"><i
+                                    class="fa-solid fa-right-to-bracket text-decoration-none text-light"></i> Log In</a>
                         </button>
                     </div>
                 </div>
@@ -148,9 +150,234 @@
         </section>
 
         <!-- Menu Section End  -->
+
+
+        <section class="feat-section py-5">
+            <div class="feat-title d-flex align-items-center justify-content-between py-4">
+                <h3>Featured Items</h3>
+                <a href="#" class="btn-pill text-decoration-none text-light" style="background: #FF007A;">View All</a>
+            </div>
+            <div class="row g-4">
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card menu-card">
+                        <img src="./assets/images/feated/steak_sandwich-cover.png" class="card-img-top"
+                            alt="Steak Sandwich">
+                        <div class="card-body">
+                            <h5 class="card-title">Steak Sandwich <i class="bi bi-info-circle-fill info-icon"></i>
+                            </h5>
+                            <p class="card-text">A juicy steak sandwich, piled high with tender slices of steak,
+                                tomato, let..</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="current-price">$3.50</span>
+                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>
+                                    Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card menu-card">
+                        <img src="./assets/images/feated/shrimp_with_broccoli-cover.png" class="card-img-top"
+                            alt="Shrimp With Broccoli">
+                        <div class="card-body">
+                            <h5 class="card-title">Shrimp With Broccoli <i class="bi bi-info-circle-fill info-icon"></i>
+                            </h5>
+                            <p class="card-text">Crisp green broccoli and sweet onions, with shrimp, glistens with
+                                the best-..</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="current-price">$3.00</span>
+                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card menu-card">
+                        <img src="./assets/images/feated/pepper_steak_with_onions-cover.png" class="card-img-top"
+                            alt="Pepper Steak">
+                        <div class="card-body">
+                            <h5 class="card-title">Pepper Steak With Onions <i
+                                    class="bi bi-info-circle-fill info-icon"></i></h5>
+                            <p class="card-text">Pepper Steak is tender and juicy slices of Steak mixed with peppers
+                                and lot..</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div class="price-container">
+                                    <span class="old-price">$3.00</span>
+                                    <span class="current-price">$2.79</span>
+                                </div>
+                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card menu-card">
+                        <img src="./assets/images/feated/fried_cheese_wonton-cover.png" class="card-img-top"
+                            alt="Fried Cheese Wonton">
+                        <div class="card-body">
+                            <h5 class="card-title">Fried Cheese Wonton <i class="bi bi-info-circle-fill info-icon"></i>
+                            </h5>
+                            <p class="card-text">Crispy fried cream cheese wontons are filled with cream cheese,
+                                lemon and g..</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="current-price">$2.00</span>
+                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card menu-card">
+                        <img src="./assets/images/feated/beef_with_broccoli-cover.png" class="card-img-top"
+                            alt="Beef with Broccoli">
+                        <div class="card-body">
+                            <h5 class="card-title">Beef with Broccoli<i class="bi bi-info-circle-fill info-icon"></i>
+                            </h5>
+                            <p class="card-text">Crisp green broccoli and sweet onions, with beef, glistens with the
+                                best-ta..</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="current-price">$3.50</span>
+                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>
+                                    Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card menu-card">
+                        <img src="./assets/images/feated/american_bbq_double-cover.png" class="card-img-top"
+                            alt="American BBQ Double">
+                        <div class="card-body">
+                            <h5 class="card-title">American BBQ Double<i class="bi bi-info-circle-fill info-icon"></i>
+                            </h5>
+                            <p class="card-text">Two flame-grilled whopper patty, topped with american cheese, fresh
+                                slices ..</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="current-price">$3.50</span>
+                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>
+                                    Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card menu-card">
+                        <img src="./assets/images/feated/sesame_chicken-cover.png" class="card-img-top"
+                            alt="Sesame Chicken ">
+                        <div class="card-body">
+                            <h5 class="card-title">Sesame Chicken<i class="bi bi-info-circle-fill info-icon"></i>
+                            </h5>
+                            <p class="card-text">This sesame chicken is crispy chicken pieces tossed in a sweet and
+                                savory h..</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="current-price">$3.50</span>
+                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>
+                                    Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card menu-card">
+                        <img src="./assets/images/feated/peppercorn_anger-cover.png" class="card-img-top"
+                            alt="Peppercorn Anger">
+                        <div class="card-body">
+                            <h5 class="card-title">Peppercorn Anger<i class="bi bi-info-circle-fill info-icon"></i>
+                            </h5>
+                            <p class="card-text">Beef flame-grilled to perfection, topped with sizzling strips of Bacon,
+                                swe..</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="current-price">$3.50</span>
+                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>
+                                    Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="image-section d-flex aligin-items-center justify-content-between py-5">
+            <a href=""> <img style="border-radius: 20px;" src="./assets/images/uplifting_anytime-cover.png" alt="">
+            </a>
+            <a href=""><img style="border-radius: 20px;" src="./assets/images/savory_and_satisfying-cover.png"
+                    alt=""></a>
+        </div>
+
     </main>
 
     <!-- Main Section End  -->
+
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h2 class="fw-bold mb-4">FoodKing</h2>
+                    <p class="mb-3">Subscribe to our newsletter to get latest updates</p>
+                    <div class="subscribe-box">
+                        <input type="email" placeholder="Your email address">
+                        <button class="btn-subscribe">Subscribe</button>
+                    </div>
+                    <div class="social-icons">
+                        <p class="mb-2 d-block">Follow Us On</p>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4 footer-links">
+                    <h5>Useful Links</h5>
+                    <ul>
+                        <li><a href="#">Cookies Policy</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-5 col-md-12 mb-4">
+                    <div class="row">
+                        <div class="col-md-12 footer-apps">
+                            <h5>Download Our Apps</h5>
+                            <div class="app-buttons">
+                                <a href="#"><img
+                                        src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                                        alt="Google Play"></a>
+                                <a href="#"><img
+                                        src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+                                        alt="App Store"></a>
+                            </div>
+                        </div>
+                        <div class="col-md-12 contact-info mt-3">
+                            <div>
+                                <i class="fa-regular fa-envelope"></i>
+                                <span>info@foodking.net</span>
+                            </div>
+                            <div>
+                                <i class="fa-solid fa-headset"></i>
+                                <span>+13333846282</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row copyright-bar">
+                <div class="col-12">
+                    <p>© FoodKing by AbdulQadir 2025, All Rights Reserved</p>
+                </div>
+            </div>
+        </div>
+    </footer>
 
 </body>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
@@ -160,5 +387,8 @@
     integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
     crossorigin="anonymous"></script>
 <script src="./app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.0/dist/boxicons.js"
+    integrity="sha512-Dm5UxqUSgNd93XG7eseoOrScyM1BVs65GrwmavP0D0DujOA8mjiBfyj71wmI2VQZKnnZQsSWWsxDKNiQIqk8sQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 </html>

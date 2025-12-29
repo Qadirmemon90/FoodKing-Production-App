@@ -1,79 +1,117 @@
-// auth.js
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, sendPasswordResetEmail, updateProfile } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { auth, googleProvider, facebookProvider } from "./config.js";
+import { auth, db, googleProvider, fbProvider } from './firebase-config.js';
+import { doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { 
+    signInWithEmailAndPassword, 
+    createUserWithEmailAndPassword, 
+    onAuthStateChanged, 
+    signOut, 
+    signInWithPopup,
+    sendPasswordResetEmail 
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-// --- UI Toggle Elements ---
-const loginForm = document.getElementById('login-form');
-const signupForm = document.getElementById('signup-form');
-const forgotForm = document.getElementById('forgot-form');
-const authHeader = document.getElementById('auth-header');
-const socialBox = document.getElementById('social-box');
+// UI Elements
+const ui = {
+    form: document.getElementById('auth-form'),
+    mainBtn: document.getElementById('main-btn'),
+    toggleAuth: document.getElementById('toggle-auth'),
+    roleArea: document.getElementById('role-area'),
+    passArea: document.getElementById('password-area'),
+    tagline: document.getElementById('auth-tagline'),
+    footerText: document.getElementById('footer-text'),
+    forgotBtn: document.getElementById('forgot-trigger'),
+    socialArea: document.getElementById('social-area')
+};
 
-// --- Tab Switching ---
-document.getElementById('tab-login').addEventListener('click', () => {
-    document.getElementById('tab-login').classList.add('active');
-    document.getElementById('tab-signup').classList.remove('active');
-    loginForm.classList.remove('hidden');
-    signupForm.classList.add('hidden');
+let mode = 'login'; // login, signup, reset
+
+// --- 1. ROUTE GUARD (The Heart of the System) ---
+onAuthStateChanged(auth, async (user) => {
+    const path = window.location.pathname;
+    if (user) {
+        const snap = await getDoc(doc(db, "users", user.uid));
+        if (snap.exists()) {
+            const data = snap.data();
+            
+            // Block Check
+            if (data.status === 'blocked') {
+                alert("This account is deactivated."); signOut(auth); return;
+            }
+
+            // Redirection Logic
+            if (data.role === 'admin') {
+                if (!path.includes('admin.html')) window.location.href = "admin.html";
+            } else if (data.role === 'vendor') {
+                if (data.status === 'pending') {
+                    alert("Approval Pending! Admin will verify you soon."); signOut(auth);
+                } else if (!path.includes('vendor.html')) window.location.href = "vendor.html";
+            } else {
+                if (!path.includes('user.html')) window.location.href = "user.html";
+            }
+        }
+    } else {
+        // Redirect if trying to access dashboard without login
+        if (path.includes('user.html') || path.includes('vendor.html') || path.includes('admin.html')) {
+            window.location.href = "index.html";
+        }
+    }
 });
 
-document.getElementById('tab-signup').addEventListener('click', () => {
-    document.getElementById('tab-signup').classList.add('active');
-    document.getElementById('tab-login').classList.remove('active');
-    signupForm.classList.remove('hidden');
-    loginForm.classList.add('hidden');
-});
+// --- 2. UI MODE SWITCHER ---
+const setMode = (newMode) => {
+    mode = newMode;
+    if (mode === 'signup') {
+        ui.mainBtn.innerText = "Create Account";
+        ui.tagline.innerText = "Start your food journey today.";
+        ui.roleArea.classList.remove('hidden');
+        ui.passArea.classList.remove('hidden');
+        ui.socialArea.classList.remove('hidden');
+        ui.footerText.innerText = "Already have an account?";
+        ui.toggleAuth.innerText = "Sign In";
+    } else if (mode === 'login') {
+        ui.mainBtn.innerText = "Sign In";
+        ui.tagline.innerText = "Welcome back! Please enter your details.";
+        ui.roleArea.classList.add('hidden');
+        ui.passArea.classList.remove('hidden');
+        ui.socialArea.classList.remove('hidden');
+        ui.footerText.innerText = "Don't have an account?";
+        ui.toggleAuth.innerText = "Sign Up";
+    } else if (mode === 'reset') {
+        ui.mainBtn.innerText = "Send Reset Link";
+        ui.tagline.innerText = "Enter your email to reset password.";
+        ui.roleArea.classList.add('hidden');
+        ui.passArea.classList.add('hidden');
+        ui.socialArea.classList.add('hidden');
+        ui.footerText.innerText = "Remembered password?";
+        ui.toggleAuth.innerText = "Sign In";
+    }
+};
 
-document.getElementById('go-forgot').addEventListener('click', () => {
-    loginForm.classList.add('hidden');
-    authHeader.classList.add('hidden');
-    socialBox.classList.add('hidden');
-    forgotForm.classList.remove('hidden');
-});
+ui.toggleAuth.onclick = () => setMode(mode === 'login' ? 'signup' : 'login');
+ui.forgotBtn.onclick = () => setMode('reset');
 
-document.getElementById('back-to-login').addEventListener('click', () => {
-    forgotForm.classList.add('hidden');
-    loginForm.classList.remove('hidden');
-    authHeader.classList.remove('hidden');
-    socialBox.classList.remove('hidden');
-});
+// --- 3. AUTH LOGIC ---
+ui.form.onsubmit = async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const pass = document.getElementById('password').value;
 
-// --- Firebase Operations ---
-
-// Login
-document.getElementById('btn-login').addEventListener('click', async () => {
-    const email = document.getElementById('l-email').value;
-    const pass = document.getElementById('l-pass').value;
     try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        location.href = "index.html"; 
-    } catch (e) { alert("Login Error: " + e.message); }
-});
+        if (mode === 'signup') {
+            const role = document.getElementById('role-select').value;
+            const res = await createUserWithEmailAndPassword(auth, email, pass);
+            await setDoc(doc(db, "users", res.user.uid), {
+                email, role, status: role === 'vendor' ? 'pending' : 'active', createdAt: new Date()
+            });
+            alert(role === 'vendor' ? "Vendor account created! Wait for approval." : "Welcome!");
+        } else if (mode === 'login') {
+            await signInWithEmailAndPassword(auth, email, pass);
+        } else {
+            await sendPasswordResetEmail(auth, email);
+            alert("Reset email sent!"); setMode('login');
+        }
+    } catch (err) { alert(err.message); }
+};
 
-// Signup
-document.getElementById('btn-signup').addEventListener('click', async () => {
-    const name = document.getElementById('s-name').value;
-    const email = document.getElementById('s-email').value;
-    const pass = document.getElementById('s-pass').value;
-    try {
-        const res = await createUserWithEmailAndPassword(auth, email, pass);
-        await updateProfile(res.user, { displayName: name });
-        alert("Signup Successful!");
-        location.href = "index.html";
-    } catch (e) { alert("Signup Error: " + e.message); }
-});
-
-// Reset
-document.getElementById('btn-reset').addEventListener('click', async () => {
-    const email = document.getElementById('reset-email').value;
-    if(!email) return alert("Email daalo pehle!");
-    try {
-        await sendPasswordResetEmail(auth, email);
-        alert("Reset link bhej diya hai!");
-        document.getElementById('back-to-login').click();
-    } catch (e) { alert(e.message); }
-});
-
-// Socials
-document.getElementById('g-login').onclick = () => signInWithPopup(auth, googleProvider).then(()=> location.href="index.html").catch(e=>alert(e.message));
-document.getElementById('f-login').onclick = () => signInWithPopup(auth, facebookProvider).then(()=> location.href="index.html").catch(e=>alert(e.message));
+// Social Handlers
+document.getElementById('google-btn').onclick = () => signInWithPopup(auth, googleProvider);
+document.getElementById('fb-btn').onclick = () => signInWithPopup(auth, fbProvider);

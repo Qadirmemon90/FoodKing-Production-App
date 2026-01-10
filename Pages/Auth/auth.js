@@ -1,117 +1,75 @@
-import { auth, db, googleProvider, fbProvider } from './firebase-config.js';
-import { doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { auth, db, googleProvider } from './firebase-config.js';
 import { 
     signInWithEmailAndPassword, 
     createUserWithEmailAndPassword, 
-    onAuthStateChanged, 
-    signOut, 
-    signInWithPopup,
-    sendPasswordResetEmail 
+    signInWithPopup 
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-// UI Elements
-const ui = {
-    form: document.getElementById('auth-form'),
-    mainBtn: document.getElementById('main-btn'),
-    toggleAuth: document.getElementById('toggle-auth'),
-    roleArea: document.getElementById('role-area'),
-    passArea: document.getElementById('password-area'),
-    tagline: document.getElementById('auth-tagline'),
-    footerText: document.getElementById('footer-text'),
-    forgotBtn: document.getElementById('forgot-trigger'),
-    socialArea: document.getElementById('social-area')
-};
-
-let mode = 'login'; // login, signup, reset
-
-// --- 1. ROUTE GUARD (The Heart of the System) ---
-onAuthStateChanged(auth, async (user) => {
-    const path = window.location.pathname;
-    if (user) {
-        const snap = await getDoc(doc(db, "users", user.uid));
-        if (snap.exists()) {
-            const data = snap.data();
-            
-            // Block Check
-            if (data.status === 'blocked') {
-                alert("This account is deactivated."); signOut(auth); return;
-            }
-
-            // Redirection Logic
-            if (data.role === 'admin') {
-                if (!path.includes('admin.html')) window.location.href = "admin.html";
-            } else if (data.role === 'vendor') {
-                if (data.status === 'pending') {
-                    alert("Approval Pending! Admin will verify you soon."); signOut(auth);
-                } else if (!path.includes('vendor.html')) window.location.href = "vendor.html";
-            } else {
-                if (!path.includes('user.html')) window.location.href = "user.html";
-            }
+// --- REDIRECTION LOGIC ---
+async function redirectBasedOnRole(user) {
+    const userDoc = await getDoc(doc(db, "users", user.uid));
+    
+    if (userDoc.exists()) {
+        const userData = userDoc.data();
+        if (userData.role === 'admin') {
+            window.location.href = "admin-dashboard.html";
+        } else {
+            window.location.href = "index.html"; // Regular User Home
         }
     } else {
-        // Redirect if trying to access dashboard without login
-        if (path.includes('user.html') || path.includes('vendor.html') || path.includes('admin.html')) {
-            window.location.href = "index.html";
-        }
+        // If user document doesn't exist (e.g., first time social login)
+        // Default to 'user' role
+        await setDoc(doc(db, "users", user.uid), {
+            name: user.displayName || "New User",
+            email: user.email,
+            role: "user"
+        });
+        window.location.href = "index.html";
     }
-});
+}
 
-// --- 2. UI MODE SWITCHER ---
-const setMode = (newMode) => {
-    mode = newMode;
-    if (mode === 'signup') {
-        ui.mainBtn.innerText = "Create Account";
-        ui.tagline.innerText = "Start your food journey today.";
-        ui.roleArea.classList.remove('hidden');
-        ui.passArea.classList.remove('hidden');
-        ui.socialArea.classList.remove('hidden');
-        ui.footerText.innerText = "Already have an account?";
-        ui.toggleAuth.innerText = "Sign In";
-    } else if (mode === 'login') {
-        ui.mainBtn.innerText = "Sign In";
-        ui.tagline.innerText = "Welcome back! Please enter your details.";
-        ui.roleArea.classList.add('hidden');
-        ui.passArea.classList.remove('hidden');
-        ui.socialArea.classList.remove('hidden');
-        ui.footerText.innerText = "Don't have an account?";
-        ui.toggleAuth.innerText = "Sign Up";
-    } else if (mode === 'reset') {
-        ui.mainBtn.innerText = "Send Reset Link";
-        ui.tagline.innerText = "Enter your email to reset password.";
-        ui.roleArea.classList.add('hidden');
-        ui.passArea.classList.add('hidden');
-        ui.socialArea.classList.add('hidden');
-        ui.footerText.innerText = "Remembered password?";
-        ui.toggleAuth.innerText = "Sign In";
+// --- LOGIN HANDLER ---
+document.getElementById('form-login').onsubmit = async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('logEmail').value;
+    const pass = document.getElementById('logPass').value;
+    
+    try {
+        const result = await signInWithEmailAndPassword(auth, email, pass);
+        await redirectBasedOnRole(result.user);
+    } catch (err) {
+        alert("Login Error: " + err.message);
     }
 };
 
-ui.toggleAuth.onclick = () => setMode(mode === 'login' ? 'signup' : 'login');
-ui.forgotBtn.onclick = () => setMode('reset');
-
-// --- 3. AUTH LOGIC ---
-ui.form.onsubmit = async (e) => {
+// --- SIGNUP HANDLER ---
+document.getElementById('form-signup').onsubmit = async (e) => {
     e.preventDefault();
-    const email = document.getElementById('email').value;
-    const pass = document.getElementById('password').value;
+    const name = document.getElementById('regName').value;
+    const email = document.getElementById('regEmail').value;
+    const pass = document.getElementById('regPass').value;
 
     try {
-        if (mode === 'signup') {
-            const role = document.getElementById('role-select').value;
-            const res = await createUserWithEmailAndPassword(auth, email, pass);
-            await setDoc(doc(db, "users", res.user.uid), {
-                email, role, status: role === 'vendor' ? 'pending' : 'active', createdAt: new Date()
-            });
-            alert(role === 'vendor' ? "Vendor account created! Wait for approval." : "Welcome!");
-        } else if (mode === 'login') {
-            await signInWithEmailAndPassword(auth, email, pass);
-        } else {
-            await sendPasswordResetEmail(auth, email);
-            alert("Reset email sent!"); setMode('login');
-        }
-    } catch (err) { alert(err.message); }
+        const result = await createUserWithEmailAndPassword(auth, email, pass);
+        // Save user to Firestore with 'user' role by default
+        await setDoc(doc(db, "users", result.user.uid), {
+            name: name,
+            email: email,
+            role: "user" // Hardcoded for safety, change manually in Firebase for Admins
+        });
+        window.location.href = "index.html";
+    } catch (err) {
+        alert("Signup Error: " + err.message);
+    }
 };
 
-// Social Handlers
-document.getElementById('google-btn').onclick = () => signInWithPopup(auth, googleProvider);
-document.getElementById('fb-btn').onclick = () => signInWithPopup(auth, fbProvider);
+// --- GOOGLE LOGIN ---
+document.getElementById('googleLogin').onclick = async () => {
+    try {
+        const result = await signInWithPopup(auth, googleProvider);
+        await redirectBasedOnRole(result.user);
+    } catch (err) {
+        alert(err.message);
+    }
+};

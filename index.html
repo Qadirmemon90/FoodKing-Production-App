@@ -1,394 +1,421 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FoodKing Pakistan First Modern Ui Food Order Platform</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-</head>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+    <style>
+      #cartSidebar {
+        position: fixed;
+        top: 0;
+        right: -450px;
+        width: 400px;
+        height: 100%;
+        background: #fff;
+        z-index: 3000;
+        transition: 0.5s;
+        display: flex;
+        flex-direction: column;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+      }
+      #cartSidebar.active {
+        right: 0;
+      }
+      #cartOverlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 2500;
+        display: none;
+      }
+      #cartOverlay.active {
+        display: block;
+      }
+      .cart-item-img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .qty-btn {
+        border: 1px solid #ddd;
+        padding: 2px 8px;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
 
-<body>
-
-    <!-- Header Section Start  -->
+  <body>
+    <div id="cartOverlay" onclick="toggleCart()"></div>
+    <div id="cartSidebar">
+      <div
+        class="p-4 border-bottom d-flex justify-content-between align-items-center"
+      >
+        <h4 class="fw-bold mb-0">Your Basket</h4>
+        <i
+          class="fa-solid fa-xmark fs-4"
+          style="cursor: pointer"
+          onclick="toggleCart()"
+        ></i>
+      </div>
+      <div id="cartItemsList" class="flex-grow-1 overflow-auto p-4"></div>
+      <div class="p-4 border-top">
+        <div class="d-flex justify-content-between mb-3">
+          <span class="text-muted">Total:</span>
+          <span class="fw-bold" id="sidebarTotalAmount">$0.00</span>
+        </div>
+        <button
+          class="btn w-100 py-3 rounded-pill text-white fw-bold"
+          style="background: #ff007a"
+          onclick="handleCheckout()"
+        >
+          Checkout Now
+        </button>
+      </div>
+    </div>
     <header class="header">
-        <nav class="navbar navbar-expand-lg bg-white">
-            <div class="container">
-                <a class="navbar-brand" href="#"><img src="./assets/images/asset 0.png" width="136px" alt=""></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav m-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">Menu</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">Offers</a>
-                        </li>
-
-                    </ul>
-                    <div class="option-section d-flex align-items-center justify-content-center gap-3">
-                        <form id="searchForm" action="/search-results" method="GET" class="search-container">
-                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                            <input type="search" name="query" id="searchInput" class="search-input" placeholder="Search"
-                                autocomplete="off">
-                        </form>
-                        <button class="btn-pill btn-cart">
-                            <i class="fa-solid fa-bag-shopping"></i> $0.00
-                        </button>
-
-                        <button class="btn-pill btn-login">
-                            <a href="./Pages/Auth/auth.html" class="text-decoration-none text-light"><i
-                                    class="fa-solid fa-right-to-bracket text-decoration-none text-light"></i> Log In</a>
-                        </button>
-                    </div>
-                </div>
+      <nav class="navbar navbar-expand-lg bg-white">
+        <div class="container">
+          <a class="navbar-brand" href="#"
+            ><img src="./assets/images/asset 0.png" width="136px" alt=""
+          /></a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav m-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" href="#">Home</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#">Menu</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Offers</a></li>
+            </ul>
+            <div
+              class="option-section d-flex align-items-center justify-content-center gap-3"
+            >
+              <form id="searchForm" class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input
+                  type="search"
+                  id="searchInput"
+                  class="search-input"
+                  placeholder="Search"
+                />
+              </form>
+              <button class="btn-pill btn-cart" onclick="toggleCart()">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="headerCartTotal">$0.00</span>
+              </button>
+              <button class="btn-pill btn-login">
+                <a
+                  href="./Pages/Auth/auth.html"
+                  class="text-decoration-none text-light"
+                  ><i class="fa-solid fa-right-to-bracket"></i> Log In</a
+                >
+              </button>
             </div>
-        </nav>
+          </div>
+        </div>
+      </nav>
     </header>
     <!-- Header Section End  -->
 
     <!-- Main Section Start  -->
 
     <main class="container">
-        <!-- Hero Section Start  -->
-        <div class="hero-section">
-            <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
-
-                <div class="carousel-inner shadow-sm">
-                    <div class="carousel-item active">
-                        <img src="./assets/images/hero-1.png" class="d-block w-100" alt="Pizza">
-                    </div>
-                    <div class="carousel-item active">
-                        <img src="./assets/images/hero-2.png" class="d-block w-100" alt="Pizza">
-                    </div>
-                    <div class="carousel-item active">
-                        <img src="./assets/images/hero-3.png" class="d-block w-100" alt="Pizza">
-                    </div>
-
-                </div>
-
-                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
-                    data-bs-slide="prev">
-                    <span class="fa-solid fa-angle-left" aria-hidden="true"></span>
-                    <span class="visually-hidden">Previous</span>
-                </button>
-
-                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
-                    data-bs-slide="next">
-                    <span class="fa-solid fa-angle-right" aria-hidden="true"></span>
-                    <span class="visually-hidden">Next</span>
-                </button>
-
+      <!-- Hero Section Start  -->
+      <div class="hero-section">
+        <div
+          id="carouselExample"
+          class="carousel slide"
+          data-bs-ride="carousel"
+        >
+          <div class="carousel-inner shadow-sm">
+            <div class="carousel-item active">
+              <img
+                src="./assets/images/hero-1.png"
+                class="d-block w-100"
+                alt="Pizza"
+              />
             </div>
+            <div class="carousel-item active">
+              <img
+                src="./assets/images/hero-2.png"
+                class="d-block w-100"
+                alt="Pizza"
+              />
+            </div>
+            <div class="carousel-item active">
+              <img
+                src="./assets/images/hero-3.png"
+                class="d-block w-100"
+                alt="Pizza"
+              />
+            </div>
+          </div>
+
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#carouselExample"
+            data-bs-slide="prev"
+          >
+            <span class="fa-solid fa-angle-left" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#carouselExample"
+            data-bs-slide="next"
+          >
+            <span class="fa-solid fa-angle-right" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
         </div>
+      </div>
 
-        <!-- Hero Section End  -->
+      <!-- Hero Section End  -->
 
-        <!-- Menu Section Start  -->
+      <!-- Menu Section Start  -->
 
-        <section class="container">
-            <div class="menu-title d-flex align-items-center justify-content-between">
-                <h3>Our Menu</h3>
-                <a href="#" class="btn-pill text-decoration-none text-light" style="background: #FF007A;">View All</a>
-            </div>
-            <div class="category-wrapper py-4">
+      <section class="container">
+        <div
+          class="menu-title d-flex align-items-center justify-content-between"
+        >
+          <h3>Our Menu</h3>
+          <a
+            href="#"
+            class="btn-pill text-decoration-none text-light"
+            style="background: #ff007a"
+            >View All</a
+          >
+        </div>
+        <div class="category-wrapper py-4">
+          <a href="#" class="category-card">
+            <img
+              src="./assets/images/menu/appetizers-thumb.png"
+              alt="Appetizers"
+            />
+            <p class="category-title">Appetizers</p>
+          </a>
 
-                <a href="#" class="category-card">
-                    <img src="./assets/images/menu/appetizers-thumb.png" alt="Appetizers">
-                    <p class="category-title">Appetizers</p>
-                </a>
+          <a href="#" class="category-card">
+            <img
+              src="./assets/images/menu/flame_grill_burgers-thumb.png"
+              alt="Burgers"
+            />
+            <p class="category-title">Flame Grill<br />Burgers</p>
+          </a>
 
-                <a href="#" class="category-card">
-                    <img src="./assets/images/menu/flame_grill_burgers-thumb.png" alt="Burgers">
-                    <p class="category-title">Flame Grill<br>Burgers</p>
-                </a>
+          <a href="#" class="category-card">
+            <img
+              src="./assets/images/menu/veggie_&_plant_based_burgers-thumb.png"
+              alt="Veggie"
+            />
+            <p class="category-title">Veggie & Plant<br />Based Burgers</p>
+          </a>
 
-                <a href="#" class="category-card">
-                    <img src="./assets/images/menu/veggie_&_plant_based_burgers-thumb.png" alt="Veggie">
-                    <p class="category-title">Veggie & Plant<br>Based Burgers</p>
-                </a>
+          <a href="#" class="category-card">
+            <img
+              src="./assets/images/menu/sandwich_from_the_grill-thumb.png"
+              alt="Sandwich"
+            />
+            <p class="category-title">Sandwich from<br />the Grill</p>
+          </a>
 
-                <a href="#" class="category-card">
-                    <img src="./assets/images/menu/sandwich_from_the_grill-thumb.png" alt="Sandwich">
-                    <p class="category-title">Sandwich from<br>the Grill</p>
-                </a>
+          <a href="#" class="category-card">
+            <img
+              src="./assets/images/menu/hot_chicken_entrees-thumb.png"
+              alt="Chicken"
+            />
+            <p class="category-title">Hot Chicken<br />Entrees</p>
+          </a>
 
-                <a href="#" class="category-card">
-                    <img src="./assets/images/menu/hot_chicken_entrees-thumb.png" alt="Chicken">
-                    <p class="category-title">Hot Chicken<br>Entrees</p>
-                </a>
+          <a href="#" class="category-card">
+            <img
+              src="./assets/images/menu/beef_entrees-thumb (1).png"
+              alt="Beef"
+            />
+            <p class="category-title">Beef Entrees</p>
+          </a>
 
-                <a href="#" class="category-card">
-                    <img src="./assets/images/menu/beef_entrees-thumb (1).png" alt="Beef">
-                    <p class="category-title">Beef Entrees</p>
-                </a>
+          <a href="#" class="category-card">
+            <img
+              src="./assets/images/menu/seafood_entrees-thumb.png"
+              alt="Seafood"
+            />
+            <p class="category-title">Seafood Entrees</p>
+          </a>
 
-                <a href="#" class="category-card">
-                    <img src="./assets/images/menu/seafood_entrees-thumb.png" alt="Seafood">
-                    <p class="category-title">Seafood Entrees</p>
-                </a>
+          <a href="#" class="category-card">
+            <img
+              src="./assets/images/menu/house_special_salads-thumb.png"
+              alt="Salad"
+            />
+            <p class="category-title">House Special<br />Salads</p>
+          </a>
+        </div>
+      </section>
 
-                <a href="#" class="category-card">
-                    <img src="./assets/images/menu/house_special_salads-thumb.png" alt="Salad">
-                    <p class="category-title">House Special<br>Salads</p>
-                </a>
+      <!-- Menu Section End  -->
 
-            </div>
-        </section>
-
-        <!-- Menu Section End  -->
-
-
-        <section class="feat-section py-5">
+      <section class="feat-section py-5">
             <div class="feat-title d-flex align-items-center justify-content-between py-4">
                 <h3>Featured Items</h3>
-                <a href="#" class="btn-pill text-decoration-none text-light" style="background: #FF007A;">View All</a>
             </div>
             <div class="row g-4">
-
                 <div class="col-12 col-sm-6 col-lg-3">
                     <div class="card menu-card">
-                        <img src="./assets/images/feated/steak_sandwich-cover.png" class="card-img-top"
-                            alt="Steak Sandwich">
+                        <img src="./assets/images/feated/steak_sandwich-cover.png" class="card-img-top">
                         <div class="card-body">
-                            <h5 class="card-title">Steak Sandwich <i class="bi bi-info-circle-fill info-icon"></i>
-                            </h5>
-                            <p class="card-text">A juicy steak sandwich, piled high with tender slices of steak,
-                                tomato, let..</p>
+                            <h5 class="card-title">Steak Sandwich <i class="bi bi-info-circle-fill info-icon"></i></h5>
+                            <p class="card-text small">Juicy steak sandwich...</p>
                             <div class="d-flex justify-content-between align-items-center mt-3">
                                 <span class="current-price">$3.50</span>
-                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>
-                                    Add</button>
+                                <button class="btn-pill btn-add" onclick="addToCart('p1', 'Steak Sandwich', 3.50, './assets/images/feated/steak_sandwich-cover.png')">
+                                    <i class="fa-solid fa-bag-shopping"></i> Add
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card menu-card">
-                        <img src="./assets/images/feated/shrimp_with_broccoli-cover.png" class="card-img-top"
-                            alt="Shrimp With Broccoli">
-                        <div class="card-body">
-                            <h5 class="card-title">Shrimp With Broccoli <i class="bi bi-info-circle-fill info-icon"></i>
-                            </h5>
-                            <p class="card-text">Crisp green broccoli and sweet onions, with shrimp, glistens with
-                                the best-..</p>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <span class="current-price">$3.00</span>
-                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>Add</button>
-                            </div>
-                        </div>
-                    </div>
                 </div>
-
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card menu-card">
-                        <img src="./assets/images/feated/pepper_steak_with_onions-cover.png" class="card-img-top"
-                            alt="Pepper Steak">
-                        <div class="card-body">
-                            <h5 class="card-title">Pepper Steak With Onions <i
-                                    class="bi bi-info-circle-fill info-icon"></i></h5>
-                            <p class="card-text">Pepper Steak is tender and juicy slices of Steak mixed with peppers
-                                and lot..</p>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <div class="price-container">
-                                    <span class="old-price">$3.00</span>
-                                    <span class="current-price">$2.79</span>
-                                </div>
-                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>Add</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card menu-card">
-                        <img src="./assets/images/feated/fried_cheese_wonton-cover.png" class="card-img-top"
-                            alt="Fried Cheese Wonton">
-                        <div class="card-body">
-                            <h5 class="card-title">Fried Cheese Wonton <i class="bi bi-info-circle-fill info-icon"></i>
-                            </h5>
-                            <p class="card-text">Crispy fried cream cheese wontons are filled with cream cheese,
-                                lemon and g..</p>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <span class="current-price">$2.00</span>
-                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>Add</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card menu-card">
-                        <img src="./assets/images/feated/beef_with_broccoli-cover.png" class="card-img-top"
-                            alt="Beef with Broccoli">
-                        <div class="card-body">
-                            <h5 class="card-title">Beef with Broccoli<i class="bi bi-info-circle-fill info-icon"></i>
-                            </h5>
-                            <p class="card-text">Crisp green broccoli and sweet onions, with beef, glistens with the
-                                best-ta..</p>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <span class="current-price">$3.50</span>
-                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>
-                                    Add</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card menu-card">
-                        <img src="./assets/images/feated/american_bbq_double-cover.png" class="card-img-top"
-                            alt="American BBQ Double">
-                        <div class="card-body">
-                            <h5 class="card-title">American BBQ Double<i class="bi bi-info-circle-fill info-icon"></i>
-                            </h5>
-                            <p class="card-text">Two flame-grilled whopper patty, topped with american cheese, fresh
-                                slices ..</p>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <span class="current-price">$3.50</span>
-                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>
-                                    Add</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card menu-card">
-                        <img src="./assets/images/feated/sesame_chicken-cover.png" class="card-img-top"
-                            alt="Sesame Chicken ">
-                        <div class="card-body">
-                            <h5 class="card-title">Sesame Chicken<i class="bi bi-info-circle-fill info-icon"></i>
-                            </h5>
-                            <p class="card-text">This sesame chicken is crispy chicken pieces tossed in a sweet and
-                                savory h..</p>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <span class="current-price">$3.50</span>
-                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>
-                                    Add</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card menu-card">
-                        <img src="./assets/images/feated/peppercorn_anger-cover.png" class="card-img-top"
-                            alt="Peppercorn Anger">
-                        <div class="card-body">
-                            <h5 class="card-title">Peppercorn Anger<i class="bi bi-info-circle-fill info-icon"></i>
-                            </h5>
-                            <p class="card-text">Beef flame-grilled to perfection, topped with sizzling strips of Bacon,
-                                swe..</p>
-                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                <span class="current-price">$3.50</span>
-                                <button class="btn-pill btn-add"><i class="fa-solid fa-bag-shopping"></i>
-                                    Add</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </section>
 
-        <div class="image-section d-flex aligin-items-center justify-content-between py-5">
-            <a href=""> <img style="border-radius: 20px;" src="./assets/images/uplifting_anytime-cover.png" alt="">
-            </a>
-            <a href=""><img style="border-radius: 20px;" src="./assets/images/savory_and_satisfying-cover.png"
-                    alt=""></a>
-        </div>
-
+      <div
+        class="image-section d-flex aligin-items-center justify-content-between py-5"
+      >
+        <a href="">
+          <img
+            style="border-radius: 20px"
+            src="./assets/images/uplifting_anytime-cover.png"
+            alt=""
+          />
+        </a>
+        <a href=""
+          ><img
+            style="border-radius: 20px"
+            src="./assets/images/savory_and_satisfying-cover.png"
+            alt=""
+        /></a>
+      </div>
     </main>
 
     <!-- Main Section End  -->
 
     <footer class="footer-section">
-        <div class="container">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-4">
+            <h2 class="fw-bold mb-4">FoodKing</h2>
+            <p class="mb-3">
+              Subscribe to our newsletter to get latest updates
+            </p>
+            <div class="subscribe-box">
+              <input type="email" placeholder="Your email address" />
+              <button class="btn-subscribe">Subscribe</button>
+            </div>
+            <div class="social-icons">
+              <p class="mb-2 d-block">Follow Us On</p>
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4 footer-links">
+            <h5>Useful Links</h5>
+            <ul>
+              <li><a href="#">Cookies Policy</a></li>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-5 col-md-12 mb-4">
             <div class="row">
-
-                <div class="col-lg-4 col-md-6 mb-4">
-                    <h2 class="fw-bold mb-4">FoodKing</h2>
-                    <p class="mb-3">Subscribe to our newsletter to get latest updates</p>
-                    <div class="subscribe-box">
-                        <input type="email" placeholder="Your email address">
-                        <button class="btn-subscribe">Subscribe</button>
-                    </div>
-                    <div class="social-icons">
-                        <p class="mb-2 d-block">Follow Us On</p>
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
-                    </div>
+              <div class="col-md-12 footer-apps">
+                <h5>Download Our Apps</h5>
+                <div class="app-buttons">
+                  <a href="#"
+                    ><img
+                      src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                      alt="Google Play"
+                  /></a>
+                  <a href="#"
+                    ><img
+                      src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+                      alt="App Store"
+                  /></a>
                 </div>
-
-                <div class="col-lg-3 col-md-6 mb-4 footer-links">
-                    <h5>Useful Links</h5>
-                    <ul>
-                        <li><a href="#">Cookies Policy</a></li>
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Contact Us</a></li>
-                    </ul>
+              </div>
+              <div class="col-md-12 contact-info mt-3">
+                <div>
+                  <i class="fa-regular fa-envelope"></i>
+                  <span>info@foodking.net</span>
                 </div>
-
-                <div class="col-lg-5 col-md-12 mb-4">
-                    <div class="row">
-                        <div class="col-md-12 footer-apps">
-                            <h5>Download Our Apps</h5>
-                            <div class="app-buttons">
-                                <a href="#"><img
-                                        src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
-                                        alt="Google Play"></a>
-                                <a href="#"><img
-                                        src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
-                                        alt="App Store"></a>
-                            </div>
-                        </div>
-                        <div class="col-md-12 contact-info mt-3">
-                            <div>
-                                <i class="fa-regular fa-envelope"></i>
-                                <span>info@foodking.net</span>
-                            </div>
-                            <div>
-                                <i class="fa-solid fa-headset"></i>
-                                <span>+13333846282</span>
-                            </div>
-                        </div>
-                    </div>
+                <div>
+                  <i class="fa-solid fa-headset"></i>
+                  <span>+13333846282</span>
                 </div>
-
+              </div>
             </div>
-
-            <div class="row copyright-bar">
-                <div class="col-12">
-                    <p>© FoodKing by AbdulQadir 2025, All Rights Reserved</p>
-                </div>
-            </div>
+          </div>
         </div>
+
+        <div class="row copyright-bar">
+          <div class="col-12">
+            <p>© FoodKing by AbdulQadir 2025, All Rights Reserved</p>
+          </div>
+        </div>
+      </div>
     </footer>
-
-</body>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+  </body>
+  <script
+    src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
     integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-    crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
     integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
-    crossorigin="anonymous"></script>
-<script src="./app.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.0/dist/boxicons.js"
+    crossorigin="anonymous"
+  ></script>
+  <script src="./app.js"></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.0/dist/boxicons.js"
     integrity="sha512-Dm5UxqUSgNd93XG7eseoOrScyM1BVs65GrwmavP0D0DujOA8mjiBfyj71wmI2VQZKnnZQsSWWsxDKNiQIqk8sQ=="
-    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  ></script>
 </html>

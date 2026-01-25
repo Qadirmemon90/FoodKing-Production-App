@@ -6,41 +6,57 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-// --- 1. REDIRECTION LOGIC (The Brain) ---
+/**
+ * --- 1. THE BRAIN: REDIRECTION LOGIC ---
+ * Ye function check karta hai ke user Admin hai, Vendor hai ya Customer.
+ */
 async function redirectBasedOnRole(user) {
-    const userDoc = await getDoc(doc(db, "users", user.uid));
-    
-    if (userDoc.exists()) {
-        const userData = userDoc.data();
+    try {
+        const userDoc = await getDoc(doc(db, "users", user.uid));
         
-        // Role check logic
-        if (userData.role === 'admin') {
-            window.location.href = "admin-dashboard.html";
-        } 
-        else if (userData.role === 'vendor') {
-            // Check if vendor is verified by Admin
-            if (userData.isVerified === true) {
-                window.location.href = "vendor-dashboard.html";
-            } else {
-                window.location.href = "pending-verification.html"; // A page showing "Wait for Admin approval"
+        if (userDoc.exists()) {
+            const userData = userDoc.data();
+            console.log("User Role:", userData.role);
+
+            // 1. ADMIN CHECK
+            if (userData.role === 'admin') {
+                window.location.href = "../Admin/admin.html"; // Admin folder ke andar admin.html
+            } 
+            // 2. VENDOR CHECK
+            else if (userData.role === 'vendor') {
+                if (userData.isVerified === true) {
+                    window.location.href = "../Vendor/vendor.html"; // Vendor folder ke andar vendor.html
+                } else {
+                    alert("Account Pending: Admin will verify your store soon.");
+                    window.location.href = "../../index.html"; // Wapis home par bhej do
+                }
+            } 
+            // 3. REGULAR CUSTOMER
+            else {
+                window.location.href = "../../index.html"; // Main folder wali index file
             }
-        } 
-        else {
-            window.location.href = "index.html"; // Regular Customer
+        } else {
+            // New Social Logins (Default to User)
+            const newUser = {
+                uid: user.uid,
+                name: user.displayName || "New User",
+                email: user.email,
+                role: "user",
+                isVerified: true,
+                createdAt: new Date().toISOString()
+            };
+            await setDoc(doc(db, "users", user.uid), newUser);
+            window.location.href = "../../index.html";
         }
-    } else {
-        // Fallback for new social logins (Default to User)
-        await setDoc(doc(db, "users", user.uid), {
-            name: user.displayName || "New User",
-            email: user.email,
-            role: "user",
-            isVerified: true
-        });
-        window.location.href = "index.html";
+    } catch (error) {
+        console.error("Redirect Error:", error);
+        window.location.href = "../../index.html";
     }
 }
 
-// --- 2. LOGIN HANDLER ---
+/**
+ * --- 2. LOGIN HANDLER ---
+ */
 const loginForm = document.getElementById('form-login');
 if(loginForm) {
     loginForm.onsubmit = async (e) => {
@@ -52,12 +68,14 @@ if(loginForm) {
             const result = await signInWithEmailAndPassword(auth, email, pass);
             await redirectBasedOnRole(result.user);
         } catch (err) {
-            alert("Error: " + err.message);
+            alert("Login Failed: " + err.message);
         }
     };
 }
 
-// --- 3. SIGNUP HANDLER (Role Selection Added) ---
+/**
+ * --- 3. SIGNUP HANDLER ---
+ */
 const signupForm = document.getElementById('form-signup');
 if(signupForm) {
     signupForm.onsubmit = async (e) => {
@@ -65,10 +83,7 @@ if(signupForm) {
         const name = document.getElementById('regName').value;
         const email = document.getElementById('regEmail').value;
         const pass = document.getElementById('regPass').value;
-        
-        // Aapke signup UI mein ek select dropdown hona chahiye (ID: regRole)
-        // Jisme options honge: "user" aur "vendor"
-        const role = document.getElementById('regRole').value; 
+        const role = document.getElementById('regRole').value; // User/Vendor selection dropdown
 
         try {
             const result = await createUserWithEmailAndPassword(auth, email, pass);
@@ -78,17 +93,28 @@ if(signupForm) {
                 name: name,
                 email: email,
                 role: role,
-                isVerified: role === "user" ? true : false, // Vendor verified nahi hoga start mein
+                isVerified: role === "user" ? true : false, // Vendor ko approval chahiye
                 createdAt: new Date().toISOString()
             };
 
+            // Save in 'users' collection (Main Table)
             await setDoc(doc(db, "users", result.user.uid), userData);
-            
-            // Redirect logic after signup
+
+            // Agar vendor hai to 'vendors' collection mein bhi entry karein for Admin visibility
+            if (role === "vendor") {
+                await setDoc(doc(db, "vendors", result.user.uid), {
+                    ...userData,
+                    storeName: name + "'s Store",
+                    isApproved: false
+                });
+                alert("Vendor registration successful! Please wait for Admin approval.");
+            }
+
+            // Final Redirect
             if (role === 'vendor') {
-                window.location.href = "pending-verification.html";
+                window.location.href = "../../index.html"; 
             } else {
-                window.location.href = "index.html";
+                window.location.href = "../../index.html";
             }
         } catch (err) {
             alert("Signup Error: " + err.message);
@@ -96,7 +122,9 @@ if(signupForm) {
     };
 }
 
-// --- 4. GOOGLE LOGIN ---
+/**
+ * --- 4. GOOGLE LOGIN ---
+ */
 const googleBtn = document.getElementById('googleLogin');
 if(googleBtn) {
     googleBtn.onclick = async () => {
@@ -104,7 +132,7 @@ if(googleBtn) {
             const result = await signInWithPopup(auth, googleProvider);
             await redirectBasedOnRole(result.user);
         } catch (err) {
-            alert(err.message);
+            alert("Google Login Error: " + err.message);
         }
     };
 }

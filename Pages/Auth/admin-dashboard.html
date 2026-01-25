@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Admin Control | FoodKing</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root { --admin-bg: #0f172a; --accent: #FF007A; }
+        body { background: #f8fafc; font-family: 'Inter', sans-serif; } /* Admin check tak hidden */
+        .sidebar { width: 280px; height: 100vh; position: fixed; background: var(--admin-bg); color: white; z-index: 1000; }
+        .main-content { margin-left: 280px; padding: 40px; }
+        .nav-link { color: #94a3b8; padding: 12px 20px; border-radius: 10px; margin: 5px 15px; cursor: pointer; }
+        .nav-link.active { background: var(--accent); color: white !important; }
+        .nav-link:hover:not(.active) { background: #1e293b; color: white; }
+        .card-stats { border: none; border-radius: 16px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        .badge-pending { background: #fef3c7; color: #92400e; }
+        .badge-approved { background: #dcfce7; color: #166534; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="p-4 mb-4">
+            <h2 class="fw-bold m-0">FK <span style="color:var(--accent)">ADMIN</span></h2>
+            <small class="text-secondary">Master Control Panel</small>
+        </div>
+        <nav class="nav flex-column">
+            <a class="nav-link active" onclick="switchTab('overview')"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+            <a class="nav-link" onclick="switchTab('vendors')"><i class="bi bi-shop me-2"></i> Vendor Requests</a>
+            <a class="nav-link" onclick="switchTab('users')"><i class="bi bi-people me-2"></i> Manage Users</a>
+            <hr class="mx-3 border-secondary">
+            <a class="nav-link text-danger mt-auto" onclick="handleLogout()"><i class="bi bi-box-arrow-left me-2"></i> Logout</a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <section id="overview-sec">
+            <h4 class="fw-bold mb-4">Platform Overview</h4>
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card card-stats p-4 bg-white border-start border-primary border-5">
+                        <p class="text-muted small fw-bold mb-1">TOTAL USERS</p>
+                        <h2 class="fw-bold mb-0" id="stat-total-users">0</h2>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-stats p-4 bg-white border-start border-success border-5">
+                        <p class="text-muted small fw-bold mb-1">ACTIVE VENDORS</p>
+                        <h2 class="fw-bold mb-0" id="stat-total-vendors">0</h2>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-stats p-4 bg-white border-start border-warning border-5">
+                        <p class="text-muted small fw-bold mb-1">PENDING REQUESTS</p>
+                        <h2 class="fw-bold mb-0" id="stat-total-pending">0</h2>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vendors-sec" class="d-none">
+            <h4 class="fw-bold mb-4">Vendor Onboarding Requests</h4>
+            <div class="card border-0 shadow-sm rounded-4">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Store Details</th>
+                            <th>Contact</th>
+                            <th>Status</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vendorRequestTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="users-sec" class="d-none">
+            <h4 class="fw-bold mb-4">User Management</h4>
+            <div class="card border-0 shadow-sm rounded-4">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">User Name</th>
+                            <th>Email Address</th>
+                            <th>Role</th>
+                            <th class="text-end pe-4">Account Control</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userManagementTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script type="module" src="admin.js"></script>
+</body>
+</html>

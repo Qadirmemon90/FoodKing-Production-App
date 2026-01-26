@@ -1,0 +1,37 @@
+:root {
+    --fk-pink: #ff007a;
+    --fk-dark: #1a1a2e;
+    --fk-bg: #f8f9fa;
+}
+
+body { font-family: 'Inter', sans-serif; background-color: var(--fk-bg); margin: 0; }
+
+/* Sidebar */
+.sidebar { width: 280px; height: 100vh; background: #fff; position: fixed; border-right: 1px solid #eee; padding: 2rem; }
+.brand-text { font-weight: 800; color: var(--fk-dark); margin-bottom: 2.5rem; text-decoration: none; display: block; }
+.brand-text span { color: var(--fk-pink); }
+.main-content { margin-left: 280px; padding: 2rem 3rem; }
+
+/* Profile Visuals */
+.profile-img-container { position: relative; width: 100px; height: 100px; margin: 0 auto 15px; }
+.profile-img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--fk-pink); }
+.edit-overlay { position: absolute; bottom: 0; right: 0; background: var(--fk-pink); color: #fff; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid #fff; }
+
+/* Cards & UI Elements */
+.card-custom { border: none; border-radius: 20px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.05); padding: 1.5rem; }
+.border-pink { border-color: var(--fk-pink) !important; }
+.fw-800 { font-weight: 800; }
+
+.nav-link-custom { display: flex; align-items: center; gap: 12px; padding: 12px 18px; color: #636e72; text-decoration: none; font-weight: 700; border-radius: 12px; margin-bottom: 8px; transition: 0.3s; }
+.nav-link-custom.active, .nav-link-custom:hover { background: #fff0f5; color: var(--fk-pink); }
+
+.btn-pill { border-radius: 50px; font-weight: 700; border: none; transition: 0.3s; }
+.btn-pink { background: var(--fk-pink); color: #fff; }
+.btn-dark { background: var(--fk-dark); color: #fff; }
+.btn-pink:hover { opacity: 0.9; transform: translateY(-2px); }
+
+/* Table Actions */
+.btn-inspect { width: 35px; height: 35px; border-radius: 10px; background: #fff; border: 1px solid #eee; color: var(--fk-dark); transition: 0.3s; }
+.btn-inspect:hover { background: var(--fk-pink); color: white; border-color: var(--fk-pink); }
+
+.info-box { background: var(--fk-bg); padding: 12px 18px; border-radius: 15px; margin-bottom: 10px; }

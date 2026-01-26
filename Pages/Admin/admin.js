@@ -1,4 +1,4 @@
-import { auth, db } from "./auth./firebase-config.js";
+import { auth, db } from "./auth/firebase-config.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { collection, query, where, getDocs, doc, getDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
@@ -128,5 +128,5 @@ document.getElementById('saveProfileBtn').addEventListener('click', async () => 
 
 // --- 7. LOGOUT ---
 document.getElementById('logoutBtn').addEventListener('click', () => {
-    signOut(auth).then(() => window.location.href = "./auth./auth.html");
+    signOut(auth).then(() => window.location.href = "./auth/auth.html");
 });

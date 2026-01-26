@@ -1,7 +1,7 @@
 import { 
     auth, db, doc, getDoc, onAuthStateChanged, signOut, 
     collection, onSnapshot, updateDoc, deleteDoc, query, where 
-} from './firebase-config.js';
+} from './Auth/firebase-config.js';
 
 // --- ROLE-BASED SECURITY GUARD ---
 onAuthStateChanged(auth, async (user) => {

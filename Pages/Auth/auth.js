@@ -20,12 +20,12 @@ async function redirectBasedOnRole(user) {
 
             // 1. ADMIN CHECK
             if (userData.role === 'admin') {
-                window.location.href = "../Admin/admin.html"; // Admin folder ke andar admin.html
+                window.location.href = "../admin/admin.html"; // Admin folder ke andar admin.html
             } 
             // 2. VENDOR CHECK
             else if (userData.role === 'vendor') {
                 if (userData.isVerified === true) {
-                    window.location.href = "../Vendor/vendor.html"; // Vendor folder ke andar vendor.html
+                    window.location.href = "../vendor/vendor.html"; // Vendor folder ke andar vendor.html
                 } else {
                     alert("Account Pending: Admin will verify your store soon.");
                     window.location.href = "../../index.html"; // Wapis home par bhej do
@@ -135,4 +135,5 @@ if(googleBtn) {
             alert("Google Login Error: " + err.message);
         }
     };
+
 }

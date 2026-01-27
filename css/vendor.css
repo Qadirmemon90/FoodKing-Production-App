@@ -1,0 +1,55 @@
+:root { --pink: #d70f64; --bg: #f7f7f7; --trans: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+body { font-family: 'Outfit', sans-serif; background: var(--bg); }
+
+.vendor-wrapper { display: flex; }
+
+/* Sidebar Premium Style */
+.v-sidebar {
+    width: 280px; height: 100vh; background: white; position: fixed;
+    padding: 30px 20px; display: flex; flex-direction: column;
+    border-right: 1px solid rgba(0,0,0,0.05); z-index: 1000;
+}
+.v-brand { font-size: 1.8rem; font-weight: 800; margin-bottom: 40px; }
+.v-brand span { color: var(--pink); }
+
+.nav-item {
+    display: flex; align-items: center; padding: 15px 20px;
+    margin-bottom: 10px; border-radius: 12px; cursor: pointer;
+    color: #555; font-weight: 600; transition: var(--trans);
+}
+.nav-item i { margin-right: 15px; font-size: 1.2rem; }
+.nav-item:hover, .nav-item.active { background: #fff0f5; color: var(--pink); }
+.nav-item.active { box-shadow: 0 4px 12px rgba(215, 15, 100, 0.1); }
+
+/* Main Content */
+.v-content { margin-left: 280px; padding: 40px; width: calc(100% - 280px); }
+.v-section { display: none; animation: fadeInUp 0.5s ease; }
+.v-section.active { display: block; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.stat-card {
+    background: white; padding: 30px; border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #eee;
+}
+.stat-card h3 { color: var(--pink); font-weight: 800; }
+
+.btn-pink {
+    background: var(--pink); color: white; border: none;
+    padding: 12px 24px; border-radius: 12px; font-weight: 700; transition: var(--trans);
+}
+.btn-pink:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(215, 15, 100, 0.3); }
+
+.product-card {
+    border: none; border-radius: 20px; background: white; overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05); transition: var(--trans);
+}
+.product-card:hover { transform: scale(1.03); }
+
+.logout-btn {
+    margin-top: auto; border: 1px solid #eee; background: #fff;
+    padding: 12px; border-radius: 12px; color: var(--pink); font-weight: 700;
+}

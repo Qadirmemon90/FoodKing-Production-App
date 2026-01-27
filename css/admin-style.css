@@ -1,0 +1,58 @@
+:root { --fk-pink: #ff007a; --fk-dark: #0f172a; --fk-bg: #f8fafc; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--fk-bg); overflow-x: hidden; }
+
+/* Navigation Logic */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.nav-btn {
+    display: flex; align-items: center; width: 100%; border: none; background: transparent;
+    padding: 1rem 1.5rem; border-radius: 16px; font-weight: 700; color: #636e72;
+    margin-bottom: 0.5rem; transition: 0.3s;
+}
+.nav-btn:hover, .nav-btn.active { background: #fff0f6; color: var(--fk-pink); }
+
+.sidebar { width: 280px; height: 100vh; background: #fff; position: fixed; left: 0; top: 0; z-index: 1050; border-right: 1px solid rgba(0,0,0,0.05); }
+.main-content { margin-left: 280px; padding: 2.5rem; }
+
+/* Stat Cards */
+.stat-card { background: white; border-radius: 24px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.02); transition: 0.3s; border: 1px solid rgba(0,0,0,0.05); }
+.stat-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(255, 0, 122, 0.1); }
+.pink-gradient { background: linear-gradient(135deg, #ff007a 0%, #ff4d94 100%); color: white; border: none; }
+
+.table-container { border-radius: 24px; background: white; overflow: hidden; margin-top: 2rem; }
+.btn-pill { border-radius: 50px; font-weight: 700; }
+.bg-pink { background-color: var(--fk-pink) !important; color: white; }
+
+@media (max-width: 992px) {
+    .sidebar { left: -280px; }
+    .sidebar.active { left: 0; }
+    .main-content { margin-left: 0; }
+}
+
+.doc-preview-card {
+    background: #f1f5f9;
+    border-radius: 15px;
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 2px solid transparent;
+}
+.doc-preview-card:hover {
+    border-color: var(--fk-pink);
+    transform: translateY(-3px);
+}
+.doc-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.doc-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--fk-dark);
+    margin-top: 8px;
+    display: block;
+    text-align: center;
+}
